@@ -1,0 +1,88 @@
+/* Calendar Page Styles */
+.calendar-page {
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f9fafb;
+}
+
+.calendar-page-header {
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.calendar-page-header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.calendar-page-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.calendar-page-content {
+  flex: 1;
+  padding: 1.5rem;
+  background: #f9fafb;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* Full page calendar adjustments */
+.calendar-page .calendar-full-page {
+  height: calc(100vh - 140px);
+  background: transparent;
+}
+
+.calendar-page .calendar-full-page .MuiDialog-paper {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.calendar-page .calendar-full-page .MuiDialogTitle-root {
+  display: none;
+}
+
+.calendar-page .calendar-full-page .MuiDialogContent-root {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.calendar-page .calendar-full-page .MuiDialogActions-root {
+  display: none;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .calendar-page {
+  background: #111827;
+}
+
+[data-theme="dark"] .calendar-page-header {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+[data-theme="dark"] .calendar-page-header h1 {
+  color: #f9fafb;
+}
+
+[data-theme="dark"] .calendar-page-header p {
+  color: #9ca3af;
+}
+
+[data-theme="dark"] .calendar-page-content {
+  background: #111827;
+}

@@ -1,0 +1,198 @@
+/**
+ * ThemeToggle Component Styles
+ * Modern toggle switch with smooth animations and theme-aware styling
+ */
+
+.theme-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 20px;
+}
+
+/* Toggle Track */
+.toggle-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background-color: var(--color-border);
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
+  border: 1px solid var(--color-border-light);
+}
+
+.theme-toggle-btn.dark .toggle-track {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.theme-toggle-btn.light .toggle-track {
+  background-color: var(--color-background-tertiary);
+  border-color: var(--color-border);
+}
+
+/* Toggle Thumb */
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: white;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle-btn.dark .toggle-thumb {
+  transform: translateX(20px);
+  background-color: var(--color-background);
+}
+
+.theme-toggle-btn.light .toggle-thumb {
+  transform: translateX(0);
+  background-color: var(--color-primary);
+}
+
+/* Toggle Icon */
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  transition: color 0.3s ease;
+}
+
+.theme-toggle-btn.dark .toggle-icon {
+  color: var(--color-text-primary);
+}
+
+.theme-toggle-btn.light .toggle-icon {
+  color: white;
+}
+
+/* Toggle Label */
+.theme-toggle-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  user-select: none;
+  min-width: 40px;
+}
+
+/* Size Variants */
+.theme-toggle-wrapper.small .toggle-track {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+}
+
+.theme-toggle-wrapper.small .toggle-thumb {
+  width: 16px;
+  height: 16px;
+  top: 1px;
+  left: 1px;
+}
+
+.theme-toggle-wrapper.small.dark .toggle-thumb {
+  transform: translateX(16px);
+}
+
+.theme-toggle-wrapper.small .toggle-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.theme-toggle-wrapper.small .theme-toggle-label {
+  font-size: 12px;
+}
+
+.theme-toggle-wrapper.large .toggle-track {
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+}
+
+.theme-toggle-wrapper.large .toggle-thumb {
+  width: 22px;
+  height: 22px;
+  top: 2px;
+  left: 2px;
+}
+
+.theme-toggle-wrapper.large.dark .toggle-thumb {
+  transform: translateX(24px);
+}
+
+.theme-toggle-wrapper.large .toggle-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-toggle-wrapper.large .theme-toggle-label {
+  font-size: 16px;
+}
+
+/* Hover States */
+.theme-toggle-btn:hover .toggle-track {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.theme-toggle-btn:hover.light .toggle-track {
+  background-color: var(--color-border-light);
+}
+
+.theme-toggle-btn:hover.dark .toggle-track {
+  background-color: var(--color-primary-hover);
+}
+
+/* Active States */
+.theme-toggle-btn:active .toggle-thumb {
+  transform: scale(0.95) translateX(var(--thumb-translate, 0));
+}
+
+.theme-toggle-btn.dark:active .toggle-thumb {
+  --thumb-translate: 20px;
+}
+
+.theme-toggle-btn.light:active .toggle-thumb {
+  --thumb-translate: 0;
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .toggle-track,
+  .toggle-thumb,
+  .toggle-icon {
+    transition: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .toggle-track {
+    border: 2px solid currentColor;
+  }
+  
+  .toggle-thumb {
+    border: 1px solid currentColor;
+  }
+}
